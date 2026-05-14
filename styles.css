@@ -1,0 +1,277 @@
+/* ══════════════════════════════════════
+   Ryan Anderson – Profile  |  styles.css
+   ══════════════════════════════════════ */
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f0f4f8;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+/* ── Design Tokens ── */
+:root {
+  --teal:       #25a8d8;
+  --dark-teal:  #146988;
+  --card-bg:    #2a5b6d;
+  --card-hdr:   #b2d4e0;
+  --hero-bg:    #d9d9d9;
+  --dark-text:  #333030;
+  --muted:      #716f6f;
+  --badge-bg:   #e0f2ff;
+  --active-bg:  #f0f8fc;
+  --radius:     12px;
+}
+
+/* ══════════════════════════
+   PROFILE WRAPPER
+══════════════════════════ */
+.profile {
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.10);
+  width: 100%;
+  max-width: 1024px;
+  padding: 24px 16px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ══════════════════════════
+   HERO CARD
+══════════════════════════ */
+.hero {
+  background: var(--hero-bg);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.hero__top {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.hero__photo {
+  width: 160px;
+  height: 160px;
+  border-radius: var(--radius);
+  object-fit: cover;
+  border: 4px solid var(--teal);
+  flex-shrink: 0;
+  box-shadow: 0 2px 12px rgba(37, 168, 216, 0.25);
+}
+
+.hero__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero__name {
+  font-size: 56px;
+  font-weight: 700;
+  color: #000;
+  line-height: 1.05;
+}
+
+.hero__title {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--dark-text);
+}
+
+.hero__body {
+  font-size: 16px;
+  color: #000;
+  line-height: 24px;
+}
+
+.hero__location {
+  font-size: 16px;
+  color: var(--muted);
+}
+
+/* ── Action Buttons ── */
+.hero__buttons {
+  display: flex;
+  gap: 16px;
+}
+
+.btn {
+  flex: 1;
+  padding: 14px 0;
+  border: none;
+  border-radius: var(--radius);
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.btn:hover  { filter: brightness(1.1); }
+.btn:active { transform: scale(0.98); }
+
+.btn--follow  { background: var(--teal); }
+.btn--message { background: var(--dark-teal); }
+
+/* ══════════════════════════
+   STATS BAR
+══════════════════════════ */
+.stats {
+  background: var(--card-hdr);
+  border-radius: var(--radius);
+  padding: 16px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stats__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.stats__value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #000;
+}
+
+.stats__label {
+  font-size: 14px;
+  color: var(--dark-text);
+}
+
+/* ══════════════════════════
+   TAB BAR
+══════════════════════════ */
+.tabs {
+  display: flex;
+  border: 1px solid var(--card-hdr);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.tab {
+  flex: 1;
+  padding: 14px 0;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tab:hover {
+  background: var(--active-bg);
+  color: var(--dark-teal);
+}
+
+.tab--active {
+  background: var(--active-bg);
+  color: var(--dark-teal);
+  font-weight: 600;
+  border-bottom: 2px solid var(--dark-teal);
+}
+
+/* ══════════════════════════
+   PROJECTS GRID
+══════════════════════════ */
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.grid__row {
+  display: flex;
+  gap: 16px;
+}
+
+.card {
+  flex: 1;
+  min-width: 0;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+
+.card:hover {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  transform: translateY(-2px);
+}
+
+.card__header {
+  background: var(--card-hdr);
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card__title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #000;
+}
+
+.card__badge {
+  background: var(--badge-bg);
+  color: var(--dark-teal);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.card__image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ══════════════════════════
+   RESPONSIVE
+══════════════════════════ */
+@media (max-width: 640px) {
+  .hero__top {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero__name  { font-size: 36px; }
+  .hero__photo { width: 120px; height: 120px; }
+
+  .grid__row { flex-direction: column; }
+
+  .stats { padding: 16px 20px; }
+
+  .btn { font-size: 16px; }
+}
